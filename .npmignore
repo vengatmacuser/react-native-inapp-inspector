@@ -1,0 +1,10 @@
+android/build/
+android/.gradle/
+android/.settings/
+ios/build/
+.env
+.env.*
+*.log
+example/
+scripts/
+release.cjs

@@ -15,69 +15,11 @@ import {
   getAppVersionAndBuild,
   isLocalDebugEnvironment,
 } from './index';
-import {
-  ENC_MID,
-  ENC_SEC,
-  TELEMETRY_SALT,
-} from '../constants/telemetryConfig';
-
-// ─── Runtime Keystream Deobfuscation ────────────────────────────────────────
 
 const PKG_NAME = 'react-native-inapp-inspector';
-const KEY_MATERIAL = `${PKG_NAME}::${TELEMETRY_SALT}`;
-
-function getKeystream(material: string, length: number): number[] {
-  const stream: number[] = [];
-  let acc = 0x5a827999;
-  for (let i = 0; i < length; i++) {
-    const charCode = material.charCodeAt(i % material.length);
-    acc = ((acc * 31 + charCode * 17 + i * 13) ^ (acc >>> 7)) & 0xffffffff;
-    stream.push((acc >>> (i % 24)) & 0xff);
-  }
-  return stream;
-}
-
-function deobfuscate(hexStr: string): string {
-  if (!hexStr) return '';
-  const bytes: number[] = [];
-  for (let i = 0; i < hexStr.length; i += 2) {
-    bytes.push(parseInt(hexStr.substring(i, i + 2), 16));
-  }
-  const keystream = getKeystream(KEY_MATERIAL, bytes.length);
-  const out: string[] = [];
-  for (let i = 0; i < bytes.length; i++) {
-    const k = keystream[i];
-    const s = TELEMETRY_SALT.charCodeAt(i % TELEMETRY_SALT.length);
-    const dec = (bytes[i] ^ k ^ s) & 0xff;
-    out.push(String.fromCharCode(dec));
-  }
-  return out.join('');
-}
-
-// ─── Lazy-initialized credentials ──────────────────────────────────────────
-let _cachedMid: string | null = null;
-let _cachedSec: string | null = null;
 
 function getCredentials(): {measurementId: string; apiSecret: string} {
-  if (_cachedMid !== null && _cachedSec !== null) {
-    return {measurementId: _cachedMid, apiSecret: _cachedSec};
-  }
-
-  if (!ENC_MID || !ENC_SEC || !TELEMETRY_SALT) {
-    _cachedMid = '';
-    _cachedSec = '';
-    return {measurementId: '', apiSecret: ''};
-  }
-
-  try {
-    _cachedMid = deobfuscate(ENC_MID);
-    _cachedSec = deobfuscate(ENC_SEC);
-  } catch {
-    _cachedMid = '';
-    _cachedSec = '';
-  }
-
-  return {measurementId: _cachedMid, apiSecret: _cachedSec};
+  return {measurementId: '', apiSecret: ''};
 }
 
 function getCollectUrl(): string {

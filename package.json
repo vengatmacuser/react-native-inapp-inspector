@@ -113,6 +113,9 @@
     "editor.d.ts",
     "README.md",
     "android",
+    "!android/build/**",
+    "!android/.gradle/**",
+    "!android/.settings/**",
     "ios",
     "react-native-inapp-inspector.podspec"
   ],
@@ -127,7 +130,7 @@
   "scripts": {
     "clean": "rm -rf dist",
     "version": "node scripts/gen-version.js && git add src/constants/version.ts",
-    "prebuild": "node scripts/gen-version.js && node scripts/gen-telemetry.js",
+    "prebuild": "node scripts/gen-version.js",
     "build": "tsc && tsc -p tsconfig.esm.json && node scripts/minify-dist.js",
     "clean-build": "npm run clean && npm run build",
     "prepare": "npm run build",
