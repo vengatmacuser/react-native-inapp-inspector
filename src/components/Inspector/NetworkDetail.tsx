@@ -350,100 +350,42 @@ const NetworkDetail = React.memo(() => {
                     style={{
                       flexDirection: 'row',
                       alignItems: 'center',
-                      justifyContent: 'space-between',
-                      flexWrap: 'nowrap',
                       gap: 6,
                     }}>
-                    <View style={{flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1, minWidth: 0}}>
-                      {schemeStr ? (
-                        <View
-                          style={{
-                            backgroundColor: schemeStr.startsWith('https')
-                              ? `${AppColors.green600}18`
-                              : `${AppColors.amber500}18`,
-                            paddingHorizontal: 6,
-                            paddingVertical: 2,
-                            borderRadius: 4,
-                          }}>
-                          <Text
-                            style={{
-                              fontFamily: AppFonts.interBold,
-                              fontSize: 9,
-                              color: schemeStr.startsWith('https')
-                                ? AppColors.green600
-                                : AppColors.amber500,
-                            }}>
-                            {schemeStr.replace('://', '').toUpperCase()}
-                          </Text>
-                        </View>
-                      ) : null}
-
-                      <Text
+                    {schemeStr ? (
+                      <View
                         style={{
-                          fontFamily: AppFonts.interBold,
-                          fontSize: 10,
-                          color: AppColors.grayTextWeak,
-                          letterSpacing: 0.4,
-                          textTransform: 'uppercase',
-                        }}
-                        numberOfLines={1}>
-                        ENDPOINT URL
-                      </Text>
-                    </View>
+                          backgroundColor: schemeStr.startsWith('https')
+                            ? `${AppColors.green600}18`
+                            : `${AppColors.amber500}18`,
+                          paddingHorizontal: 6,
+                          paddingVertical: 2,
+                          borderRadius: 4,
+                        }}>
+                        <Text
+                          style={{
+                            fontFamily: AppFonts.interBold,
+                            fontSize: 9,
+                            color: schemeStr.startsWith('https')
+                              ? AppColors.green600
+                              : AppColors.amber500,
+                          }}>
+                          {schemeStr.replace('://', '').toUpperCase()}
+                        </Text>
+                      </View>
+                    ) : null}
 
-                    {/* Action Buttons: cURL, fetch, Copy URL, Postman, Open */}
-                    <View style={{flexDirection: 'row', alignItems: 'center', gap: 5, flexShrink: 0}}>
-                      <CopyButton
-                        value={getCurlCommand(selected)}
-                        label="cURL"
-                        iconType="terminal"
-                      />
-                      <ShareButton
-                        onShare={() => shareApiReport(selected)}
-                      />
-                      <CopyButton
-                        value={getFetchCommand(selected)}
-                        label="fetch()"
-                        iconType="fetch"
-                      />
-                      <CopyButton
-                        value={detailDisplayUrl}
-                        label="URL"
-                        iconType="copy"
-                      />
-                      <TouchableScale
-                        style={[
-                          styles.iconSquareBtn,
-                          {
-                            backgroundColor: 'rgba(255, 108, 55, 0.12)',
-                            borderColor: 'rgba(255, 108, 55, 0.35)',
-                          },
-                        ]}
-                        onPress={() => openWithPostman(selected)}
-                        hitSlop={10}
-                        accessibilityLabel="Open in Postman">
-                        <PostmanIcon
-                          color="#FF6C37"
-                          size={13}
-                        />
-                      </TouchableScale>
-                      <TouchableScale
-                        style={[
-                          styles.iconSquareBtn,
-                          {
-                            backgroundColor: `${AppColors.sky600}15`,
-                            borderColor: `${AppColors.sky600}35`,
-                          },
-                        ]}
-                        onPress={handleOpenUrl}
-                        hitSlop={10}
-                        accessibilityLabel="Open in Browser">
-                        <ExternalLinkIcon
-                          color={AppColors.sky600}
-                          size={13}
-                        />
-                      </TouchableScale>
-                    </View>
+                    <Text
+                      style={{
+                        fontFamily: AppFonts.interBold,
+                        fontSize: 10,
+                        color: AppColors.grayTextWeak,
+                        letterSpacing: 0.4,
+                        textTransform: 'uppercase',
+                      }}
+                      numberOfLines={1}>
+                      ENDPOINT URL
+                    </Text>
                   </View>
 
                   {/* Full Clickable Hyperlink */}
@@ -460,6 +402,69 @@ const NetworkDetail = React.memo(() => {
                       {detailDisplayUrl}
                     </Text>
                   </Pressable>
+
+                  {/* Action Buttons: cURL, Share, fetch, Copy URL, Postman, Open */}
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      flexWrap: 'wrap',
+                      gap: 6,
+                      paddingTop: 6,
+                      borderTopWidth: 1,
+                      borderTopColor: AppColors.dividerColor,
+                    }}>
+                    <CopyButton
+                      value={getCurlCommand(selected)}
+                      label="cURL"
+                      iconType="terminal"
+                    />
+                    <ShareButton
+                      onShare={() => shareApiReport(selected)}
+                    />
+                    <CopyButton
+                      value={getFetchCommand(selected)}
+                      label="fetch()"
+                      iconType="fetch"
+                    />
+                    <CopyButton
+                      value={detailDisplayUrl}
+                      label="URL"
+                      iconType="copy"
+                    />
+                    <TouchableScale
+                      style={[
+                        styles.iconSquareBtn,
+                        {
+                          backgroundColor: 'rgba(255, 108, 55, 0.12)',
+                          borderColor: 'rgba(255, 108, 55, 0.35)',
+                        },
+                      ]}
+                      onPress={() => openWithPostman(selected)}
+                      hitSlop={10}
+                      accessibilityLabel="Open in Postman">
+                      <PostmanIcon
+                        color="#FF6C37"
+                        size={13}
+                      />
+                    </TouchableScale>
+                    <TouchableScale
+                      style={[
+                        styles.iconSquareBtn,
+                        {
+                          backgroundColor: `${AppColors.sky600}15`,
+                          borderColor: `${AppColors.sky600}35`,
+                        },
+                      ]}
+                      onPress={handleOpenUrl}
+                      hitSlop={10}
+                      accessibilityLabel="Open in Browser">
+                      <ExternalLinkIcon
+                        color={AppColors.sky600}
+                        size={13}
+                      />
+                    </TouchableScale>
+                  </View>
                 </View>
               </>
             );

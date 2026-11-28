@@ -434,7 +434,7 @@
   },
   "network": {
     "title": "APIs",
-    "searchPlaceholder": "Search by URL, status or method...",
+    "searchPlaceholder": "Search URL, method, status...",
     "emptyTitle": "No API calls captured yet",
     "emptySubtitle": "Network requests will appear here as you use the app.",
     "reload": "Reload",

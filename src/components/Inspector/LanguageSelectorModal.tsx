@@ -265,7 +265,8 @@ export const LanguageSelectorModal = React.memo(({visible, onClose}: LanguageSel
           <View style={styles.header}>
             <View style={styles.headerTitleRow}>
               <LinearGradient
-                colors={[AppColors.indigo600, AppColors.violet600]}
+                colors={[AppColors.purple800, AppColors.indigo600, AppColors.violet600]}
+                locations={[0, 0.5, 1]}
                 start={{x: 0, y: 0}}
                 end={{x: 1, y: 1}}
                 style={styles.globeIconWrap}>
@@ -599,7 +600,8 @@ export const LanguageSelectorModal = React.memo(({visible, onClose}: LanguageSel
                   onPress={handleConfirmLanguageChange}
                   style={confirmStyles.confirmBtn}>
                   <LinearGradient
-                    colors={[AppColors.indigo600, AppColors.violet600]}
+                    colors={[AppColors.purple800, AppColors.indigo600, AppColors.violet600]}
+                    locations={[0, 0.5, 1]}
                     start={{x: 0, y: 0}}
                     end={{x: 1, y: 1}}
                     style={confirmStyles.confirmBtnGradient}>
@@ -724,11 +726,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: AppColors.grayBackground,
     borderWidth: 1,
-    borderTopWidth: 1.5,
-    borderBottomWidth: 2.5,
     borderColor: AppColors.grayBorderSecondary,
-    borderTopColor: AppColors.white,
-    borderBottomColor: AppColors.slate200,
     gap: 8,
     shadowColor: AppColors.shadowColorString,
     shadowOffset: {width: 0, height: 1.5},
@@ -771,11 +769,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     backgroundColor: AppColors.primaryLight,
     borderWidth: 1,
-    borderTopWidth: 1.5,
-    borderBottomWidth: 2,
     borderColor: AppColors.grayBorderSecondary,
-    borderTopColor: AppColors.white,
-    borderBottomColor: AppColors.slate200,
     gap: 5,
     shadowColor: AppColors.shadowColorString,
     shadowOffset: {width: 0, height: 1.5},
@@ -785,10 +779,7 @@ const styles = StyleSheet.create({
   },
   countryChipActive: {
     backgroundColor: `${AppColors.brandPurple}14`,
-    borderColor: `${AppColors.brandPurple}55`,
-    borderTopColor: AppColors.white,
-    borderBottomColor: AppColors.brandPurple,
-    borderBottomWidth: 2.5,
+    borderColor: AppColors.brandPurple,
   },
   countryChipFlag: {
     fontSize: 13,
@@ -968,11 +959,7 @@ const confirmStyles = StyleSheet.create({
     paddingHorizontal: 20,
     alignItems: 'center',
     borderWidth: 1,
-    borderTopWidth: 2,
-    borderBottomWidth: 4,
     borderColor: AppColors.slate200,
-    borderTopColor: AppColors.white,
-    borderBottomColor: AppColors.slate200,
     ...Platform.select({
       ios: {
         shadowColor: AppColors.indigo600,
@@ -1038,11 +1025,7 @@ const confirmStyles = StyleSheet.create({
     borderRadius: 14,
     backgroundColor: AppColors.grayBackground,
     borderWidth: 1,
-    borderTopWidth: 1.5,
-    borderBottomWidth: 2.5,
     borderColor: AppColors.grayBorderSecondary,
-    borderTopColor: AppColors.white,
-    borderBottomColor: AppColors.slate200,
     width: '100%',
     shadowColor: AppColors.shadowColorString,
     shadowOffset: {width: 0, height: 1.5},
@@ -1092,11 +1075,7 @@ const confirmStyles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: AppColors.graySurface,
     borderWidth: 1,
-    borderTopWidth: 1.5,
-    borderBottomWidth: 2.5,
     borderColor: AppColors.grayBorderSecondary,
-    borderTopColor: AppColors.white,
-    borderBottomColor: AppColors.slate200,
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: AppColors.shadowColorString,
@@ -1115,10 +1094,8 @@ const confirmStyles = StyleSheet.create({
     height: 44,
     borderRadius: 12,
     overflow: 'hidden',
-    borderTopWidth: 1.5,
-    borderBottomWidth: 3,
-    borderTopColor: '#A5B4FC',
-    borderBottomColor: '#3730A3',
+    borderWidth: 1,
+    borderColor: '#3730A3',
     ...Platform.select({
       ios: {
         shadowColor: AppColors.indigo600,

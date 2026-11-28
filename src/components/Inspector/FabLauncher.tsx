@@ -445,7 +445,8 @@ const FabLauncher = () => {
           {...playerPanResponder.panHandlers}>
           {/* Header-matched Gradient Background */}
           <LinearGradient
-            colors={[AppColors.indigo600, AppColors.violet600]}
+            colors={[AppColors.purple800, AppColors.indigo600, AppColors.violet600]}
+            locations={[0, 0.5, 1]}
             start={{x: 0, y: 0}}
             end={{x: 1, y: 1}}
             style={fabStyles.gradientBg}
@@ -720,14 +721,8 @@ const fabStyles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderRadius: 18,
-    borderTopWidth: 2,
-    borderLeftWidth: 1.5,
-    borderRightWidth: 1.5,
-    borderBottomWidth: 3.5,
-    borderTopColor: 'rgba(255, 255, 255, 0.45)',
-    borderLeftColor: 'rgba(255, 255, 255, 0.25)',
-    borderRightColor: 'rgba(0, 0, 0, 0.15)',
-    borderBottomColor: 'rgba(0, 0, 0, 0.3)',
+    borderWidth: 1,
+    borderColor: 'rgba(0, 0, 0, 0.08)',
     paddingHorizontal: 12,
     paddingVertical: 7,
     gap: 8,
@@ -822,14 +817,8 @@ const fabStyles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 5.5,
     borderRadius: 8,
-    borderTopWidth: 1.5,
-    borderLeftWidth: 1,
-    borderRightWidth: 1,
-    borderBottomWidth: 2,
-    borderTopColor: 'rgba(255, 255, 255, 0.5)',
-    borderLeftColor: 'rgba(255, 255, 255, 0.3)',
-    borderRightColor: 'rgba(0, 0, 0, 0.1)',
-    borderBottomColor: 'rgba(0, 0, 0, 0.2)',
+    borderWidth: 1,
+    borderColor: 'rgba(0, 0, 0, 0.08)',
   },
   actionBtnSquare: {
     alignItems: 'center',
@@ -838,14 +827,8 @@ const fabStyles = StyleSheet.create({
     height: 28,
     backgroundColor: 'rgba(255, 255, 255, 0.22)',
     borderRadius: 8,
-    borderTopWidth: 1.5,
-    borderLeftWidth: 1,
-    borderRightWidth: 1,
-    borderBottomWidth: 2,
-    borderTopColor: 'rgba(255, 255, 255, 0.5)',
-    borderLeftColor: 'rgba(255, 255, 255, 0.3)',
-    borderRightColor: 'rgba(0, 0, 0, 0.1)',
-    borderBottomColor: 'rgba(0, 0, 0, 0.2)',
+    borderWidth: 1,
+    borderColor: 'rgba(0, 0, 0, 0.08)',
   },
   recordingBtnActive: {
     backgroundColor: 'rgba(239, 68, 68, 0.32)',

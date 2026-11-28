@@ -476,14 +476,8 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
     borderRadius: 14,
     overflow: 'hidden',
-    borderTopWidth: 1.5,
-    borderLeftWidth: 1.5,
-    borderRightWidth: 1.5,
-    borderBottomWidth: 3,
-    borderTopColor: AppColors.white,
-    borderLeftColor: AppColors.grayBorderSecondary,
-    borderRightColor: AppColors.grayBorderSecondary,
-    borderBottomColor: AppColors.slate200,
+    borderWidth: 1,
+    borderColor: AppColors.grayBorderSecondary,
     shadowColor: AppColors.shadowColorString,
     shadowOffset: {width: 0, height: 3},
     shadowOpacity: 0.08,
@@ -536,8 +530,12 @@ const styles = StyleSheet.create({
   },
   serialNumber: {
     fontFamily: AppFonts.interBold,
+    fontWeight: '700',
     color: AppColors.grayTextWeak,
     fontSize: 10,
+    lineHeight: 13,
+    fontVariant: ['tabular-nums'],
+    letterSpacing: 0.1,
   },
   methodBadge: {
     paddingHorizontal: 6,
@@ -548,9 +546,10 @@ const styles = StyleSheet.create({
   },
   methodBadgeText: {
     fontFamily: AppFonts.interBold,
+    fontWeight: '700',
     fontSize: 9.5,
     lineHeight: 12,
-    letterSpacing: 0.5,
+    letterSpacing: 0.4,
     color: AppColors.white,
   },
   chip: {
@@ -561,8 +560,10 @@ const styles = StyleSheet.create({
   },
   chipText: {
     fontFamily: AppFonts.interBold,
+    fontWeight: '700',
     fontSize: 9,
     lineHeight: 12,
+    letterSpacing: 0.3,
   },
   statusPill: {
     flexDirection: 'row',
@@ -576,8 +577,11 @@ const styles = StyleSheet.create({
   },
   statusPillText: {
     fontFamily: AppFonts.interBold,
+    fontWeight: '700',
     fontSize: 9.5,
     lineHeight: 12,
+    letterSpacing: 0.2,
+    fontVariant: ['tabular-nums'],
   },
   globeBtn: {
     width: 26,
@@ -630,13 +634,17 @@ const styles = StyleSheet.create({
   },
   protoBadgeText: {
     fontFamily: AppFonts.interBold,
+    fontWeight: '700',
     fontSize: 8,
     lineHeight: 10,
+    letterSpacing: 0.3,
   },
   hostText: {
     fontFamily: AppFonts.interBold,
-    fontSize: 11.5,
-    lineHeight: 15,
+    fontWeight: '600',
+    fontSize: 12,
+    lineHeight: 16,
+    letterSpacing: -0.2,
     color: AppColors.primaryBlack,
     flex: 1,
   },
@@ -679,8 +687,10 @@ const styles = StyleSheet.create({
   },
   pathText: {
     fontFamily: AppFonts.interMedium,
-    fontSize: 10.5,
-    lineHeight: 14,
+    fontWeight: '500',
+    fontSize: 11,
+    lineHeight: 14.5,
+    letterSpacing: -0.1,
     color: AppColors.slate600 || AppColors.grayText,
     flex: 1,
   },
@@ -721,6 +731,7 @@ const styles = StyleSheet.create({
     fontFamily: AppFonts.interRegular,
     fontSize: 10,
     lineHeight: 13,
+    fontVariant: ['tabular-nums'],
     color: AppColors.slate400,
   },
 
@@ -737,9 +748,11 @@ const styles = StyleSheet.create({
   },
   metaStatText: {
     fontFamily: AppFonts.interBold,
+    fontWeight: '600',
     color: AppColors.violetSoftText,
-    fontSize: 9,
+    fontSize: 9.5,
     lineHeight: 12,
+    fontVariant: ['tabular-nums'],
   },
   waterfallContainer: {
     height: 2.5,

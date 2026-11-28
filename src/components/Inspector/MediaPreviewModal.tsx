@@ -2148,7 +2148,8 @@ export const MediaPreviewModal: React.FC<MediaPreviewModalProps> = ({
               },
             ]}>
             <LinearGradient
-              colors={[AppColors.indigo600, AppColors.violet600]}
+              colors={[AppColors.purple800, AppColors.indigo600, AppColors.violet600]}
+              locations={[0, 0.5, 1]}
               start={{x: 0, y: 0}}
               end={{x: 1, y: 1}}
               style={[

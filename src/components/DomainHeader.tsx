@@ -135,7 +135,10 @@ const DomainHeader = ({
                   <Text
                     style={{
                       fontFamily: AppFonts.interBold,
-                      fontSize: 8.5,
+                      fontWeight: '700',
+                      fontSize: 9,
+                      lineHeight: 11,
+                      fontVariant: ['tabular-nums'],
                       color:
                         stats.failed > 0
                           ? AppColors.redErrorText

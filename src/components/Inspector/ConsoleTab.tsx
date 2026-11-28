@@ -470,22 +470,8 @@ const ConsoleTab = React.memo(() => {
                       backgroundColor: isActive
                         ? chipColor
                         : AppColors.primaryLight,
-                      borderTopWidth: 1.5,
-                      borderLeftWidth: 1,
-                      borderRightWidth: 1,
-                      borderBottomWidth: isActive ? 3 : 2.5,
-                      borderTopColor: isActive
-                        ? 'rgba(255, 255, 255, 0.45)'
-                        : AppColors.white,
-                      borderLeftColor: isActive
-                        ? 'rgba(255, 255, 255, 0.2)'
-                        : `${chipColor}50`,
-                      borderRightColor: isActive
-                        ? 'rgba(0, 0, 0, 0.15)'
-                        : `${chipColor}50`,
-                      borderBottomColor: isActive
-                        ? 'rgba(0, 0, 0, 0.35)'
-                        : `${chipColor}90`,
+                      borderWidth: 1,
+                      borderColor: 'rgba(0, 0, 0, 0.08)',
                       gap: 5,
                       shadowColor: chipColor,
                       shadowOffset: {width: 0, height: 2},

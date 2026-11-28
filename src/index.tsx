@@ -1140,6 +1140,7 @@ const NetworkInspector = ({
       setSelectedReduxSlice(null);
       setSelectedReduxAction(null);
       setSelectedCrash(null);
+      setSelectedPush(null);
       setSelectedSocket(null);
 
       setActiveTab(key);
@@ -1288,8 +1289,37 @@ const NetworkInspector = ({
       }
     };
 
-    // Initialize state
-    updateState();
+    // Initialize state; if navigationRef isn't ready yet on mount, retry briefly
+    let readyTimer: ReturnType<typeof setInterval> | null = null;
+    let attempts = 0;
+    const tryInitState = () => {
+      try {
+        if (
+          typeof navigationRef.isReady === 'function' &&
+          navigationRef.isReady()
+        ) {
+          updateState();
+          if (readyTimer) {
+            clearInterval(readyTimer);
+            readyTimer = null;
+          }
+          return true;
+        }
+      } catch {}
+      return false;
+    };
+
+    if (!tryInitState()) {
+      readyTimer = setInterval(() => {
+        attempts += 1;
+        if (tryInitState() || attempts >= 20) {
+          if (readyTimer) {
+            clearInterval(readyTimer);
+            readyTimer = null;
+          }
+        }
+      }, 150);
+    }
 
     // Listen to changes
     const unsubscribe =
@@ -1300,6 +1330,9 @@ const NetworkInspector = ({
         : null;
 
     return () => {
+      if (readyTimer) {
+        clearInterval(readyTimer);
+      }
       if (unsubscribe) {
         unsubscribe();
       }
@@ -2557,7 +2590,11 @@ const NetworkInspector = ({
       setSelectedReduxSlice(null);
       setSelectedReduxAction(null);
       setSelectedCrash(null);
+      setSelectedPush(null);
       setSelectedSocket(null);
+      setSettingsPage(null);
+      setIsAboutOpen(false);
+      setIsSupportOpen(false);
     }, 300);
   }, []);
 

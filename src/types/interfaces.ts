@@ -136,6 +136,8 @@ export interface NetworkLog {
   client?: 'axios' | 'fetch' | 'xhr' | 'apollo' | 'graphql' | string;
   caller?: string;
   routeInfo?: RouteInfo;
+  /** Name/type of the Redux action or thunk that triggered this request. */
+  reduxAction?: string;
 }
 
 export interface RouteInfo {

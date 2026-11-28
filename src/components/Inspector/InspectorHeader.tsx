@@ -30,7 +30,6 @@ import {
   formatTimeShort,
   getSize,
   formatByteSize,
-  getAppVersionAndBuild,
   showToast,
 } from '../../helpers';
 import {
@@ -49,8 +48,6 @@ import {
   ChevronDownIcon,
   ClockIcon,
   SizeIcon,
-  AppleIcon,
-  AndroidIcon,
   NpmIcon,
   ResetIcon,
   BoltIcon,
@@ -109,9 +106,6 @@ const InspectorHeader = React.memo(() => {
 
   const [showCopyBanner, setShowCopyBanner] = React.useState<boolean>(false);
   const [showLanguageModal, setShowLanguageModal] = React.useState<boolean>(false);
-  const [appVersionString] = React.useState<string>(() => {
-    return getAppVersionAndBuild().formatted;
-  });
 
   const currentLang = useMemo(() => {
     const code = language || getLanguage();
@@ -336,7 +330,7 @@ const InspectorHeader = React.memo(() => {
   }, [modalHeightPercent, windowWidth]);
 
   const buttonSize = isNarrow ? 28 : isCompact ? 30 : 32;
-  const logoSize = isNarrow ? 44 : isCompact ? 48 : 50;
+  const logoSize = isNarrow ? 36 : isCompact ? 38 : 40;
 
   return (
     <>
@@ -344,14 +338,15 @@ const InspectorHeader = React.memo(() => {
         style={[
           styles.headerGradient,
           {
-            minHeight: (isNarrow ? 66 : 72) + headerTopPadding,
+            minHeight: (isNarrow ? 54 : 58) + headerTopPadding,
           },
         ]}>
         {/* LinearGradient as absolute background layer to avoid Fabric view recycling crash.
             BVLinearGradient as a direct parent of conditionally-mounted children triggers
             RCTComponentViewRegistry 'Attempt to recycle a mounted view' assertion. */}
         <LinearGradient
-          colors={['#6366F1', '#4F46E5', '#4338CA']}
+          colors={[AppColors.purple800, AppColors.purple, AppColors.offerPurple]}
+          locations={[0, 0.5, 1]}
           start={{x: 0, y: 0}}
           end={{x: 1, y: 1}}
           style={{
@@ -360,22 +355,8 @@ const InspectorHeader = React.memo(() => {
             left: 0,
             right: 0,
             bottom: 0,
-            borderTopLeftRadius: 24,
-            borderTopRightRadius: 24,
-          }}
-          pointerEvents="none"
-        />
-        {/* Specular clay highlight sheen on upper half */}
-        <View
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            height: '42%',
-            borderTopLeftRadius: 24,
-            borderTopRightRadius: 24,
-            backgroundColor: 'rgba(255, 255, 255, 0.12)',
+            borderTopLeftRadius: 16,
+            borderTopRightRadius: 16,
           }}
           pointerEvents="none"
         />
@@ -386,9 +367,9 @@ const InspectorHeader = React.memo(() => {
               {
                 width: '100%',
                 justifyContent: 'space-between',
-                paddingHorizontal: isNarrow ? 8 : 10,
-                paddingVertical: isNarrow ? 6 : 8,
-                minHeight: isNarrow ? 66 : 72,
+                paddingHorizontal: isNarrow ? 10 : 12,
+                paddingVertical: isNarrow ? 5 : 6,
+                minHeight: isNarrow ? 54 : 58,
               },
             ]}>
             <View
@@ -432,14 +413,8 @@ const InspectorHeader = React.memo(() => {
                     alignItems: 'center',
                     justifyContent: 'center',
                     backgroundColor: 'rgba(255, 255, 255, 0.25)',
-                    borderTopWidth: 1.5,
-                    borderLeftWidth: 1,
-                    borderRightWidth: 1,
-                    borderBottomWidth: 3,
-                    borderTopColor: 'rgba(255, 255, 255, 0.65)',
-                    borderLeftColor: 'rgba(255, 255, 255, 0.35)',
-                    borderRightColor: 'rgba(0, 0, 0, 0.15)',
-                    borderBottomColor: 'rgba(0, 0, 0, 0.35)',
+                    borderWidth: 1,
+                    borderColor: 'rgba(255, 255, 255, 0.24)',
                     shadowColor: '#000',
                     shadowOffset: {width: 0, height: 2},
                     shadowOpacity: 0.25,
@@ -579,14 +554,8 @@ const InspectorHeader = React.memo(() => {
                   <View
                     style={{
                       borderRadius: Math.round((logoSize + 4) / 2),
-                      borderTopWidth: 2,
-                      borderLeftWidth: 1.5,
-                      borderRightWidth: 1.5,
-                      borderBottomWidth: 3,
-                      borderTopColor: 'rgba(255, 255, 255, 0.7)',
-                      borderLeftColor: 'rgba(255, 255, 255, 0.4)',
-                      borderRightColor: 'rgba(0, 0, 0, 0.15)',
-                      borderBottomColor: 'rgba(0, 0, 0, 0.35)',
+                      borderWidth: 1,
+                      borderColor: 'rgba(255, 255, 255, 0.28)',
                       shadowColor: '#000',
                       shadowOffset: {width: 0, height: 2},
                       shadowOpacity: 0.25,
@@ -599,22 +568,19 @@ const InspectorHeader = React.memo(() => {
                       shape="circle"
                     />
                   </View>
-                  <View style={{gap: 3, flex: 1, minWidth: 0, justifyContent: 'center'}}>
+                  <View style={{gap: 2, flex: 1, minWidth: 0, justifyContent: 'center'}}>
                     {/* Top Row: Prominent clear branding title */}
                     <Text
                       style={[
                         styles.headerTitle,
                         {
                           fontFamily: AppFonts.interBold,
-                          fontWeight: '800',
-                          fontSize: isNarrow ? 15 : isCompact ? 16 : 17,
-                          lineHeight: isNarrow ? 20 : isCompact ? 21 : 22,
+                          fontWeight: '700',
+                          fontSize: isNarrow ? 14 : isCompact ? 14.5 : 15.5,
+                          lineHeight: isNarrow ? 18 : isCompact ? 19 : 20,
                           color: AppColors.white,
-                          letterSpacing: -0.3,
+                          letterSpacing: -0.35,
                           paddingBottom: 0,
-                          textShadowColor: 'rgba(0, 0, 0, 0.25)',
-                          textShadowOffset: {width: 0, height: 1.5},
-                          textShadowRadius: 3,
                         },
                       ]}
                       numberOfLines={1}
@@ -630,8 +596,8 @@ const InspectorHeader = React.memo(() => {
                       contentContainerStyle={{
                         flexDirection: 'row',
                         alignItems: 'center',
-                        gap: 4.5,
-                        paddingRight: 4,
+                        gap: 4,
+                        paddingRight: 2,
                       }}
                       style={{
                         marginTop: 1,
@@ -655,14 +621,8 @@ const InspectorHeader = React.memo(() => {
                           paddingHorizontal: 5.5,
                           paddingVertical: 2,
                           gap: 3,
-                          borderTopWidth: 1.5,
-                          borderLeftWidth: 1,
-                          borderRightWidth: 1,
-                          borderBottomWidth: 2,
-                          borderTopColor: 'rgba(255, 255, 255, 0.55)',
-                          borderLeftColor: 'rgba(255, 255, 255, 0.35)',
-                          borderRightColor: 'rgba(0, 0, 0, 0.15)',
-                          borderBottomColor: 'rgba(0, 0, 0, 0.25)',
+                          borderWidth: 1,
+                          borderColor: 'rgba(255, 255, 255, 0.28)',
                           flexShrink: 0,
                         }}>
                         <CountryFlag code={currentLang?.code || 'en'} size={10.5} borderRadius={2.5} />
@@ -680,50 +640,6 @@ const InspectorHeader = React.memo(() => {
                         <ChevronDownIcon size={6.5} color={AppColors.white} />
                       </TouchableScale>
 
-                      {/* Host OS & Version */}
-                      <View
-                        style={{
-                          flexDirection: 'row',
-                          alignItems: 'center',
-                          backgroundColor: 'rgba(255, 255, 255, 0.20)',
-                          borderRadius: 7,
-                          paddingHorizontal: 5.5,
-                          paddingVertical: 2,
-                          gap: 3,
-                          borderTopWidth: 1.5,
-                          borderLeftWidth: 1,
-                          borderRightWidth: 1,
-                          borderBottomWidth: 2,
-                          borderTopColor: 'rgba(255, 255, 255, 0.55)',
-                          borderLeftColor: 'rgba(255, 255, 255, 0.35)',
-                          borderRightColor: 'rgba(0, 0, 0, 0.15)',
-                          borderBottomColor: 'rgba(0, 0, 0, 0.25)',
-                          flexShrink: 0,
-                        }}>
-                        {Platform.OS === 'ios' ? (
-                          <AppleIcon
-                            color={AppColors.white}
-                            size={9.5}
-                          />
-                        ) : (
-                          <AndroidIcon
-                            color={AppColors.white}
-                            size={9.5}
-                          />
-                        )}
-                        <Text
-                          style={{
-                            fontFamily: AppFonts.interBold,
-                            fontSize: 9,
-                            lineHeight: 12,
-                            color: AppColors.white,
-                            letterSpacing: 0.1,
-                          }}
-                          numberOfLines={1}>
-                          {appVersionString}
-                        </Text>
-                      </View>
-
                       {/* NPM Package Version */}
                       <Pressable
                         onPress={() => {
@@ -739,14 +655,8 @@ const InspectorHeader = React.memo(() => {
                           paddingHorizontal: 5.5,
                           paddingVertical: 2,
                           gap: 3,
-                          borderTopWidth: 1.5,
-                          borderLeftWidth: 1,
-                          borderRightWidth: 1,
-                          borderBottomWidth: 2,
-                          borderTopColor: 'rgba(255, 255, 255, 0.55)',
-                          borderLeftColor: 'rgba(255, 255, 255, 0.35)',
-                          borderRightColor: 'rgba(0, 0, 0, 0.15)',
-                          borderBottomColor: 'rgba(0, 0, 0, 0.25)',
+                          borderWidth: 1,
+                          borderColor: 'rgba(255, 255, 255, 0.28)',
                           flexShrink: 0,
                         }}>
                         <NpmIcon
@@ -1674,14 +1584,8 @@ const InspectorHeader = React.memo(() => {
                         height: buttonSize,
                         borderRadius: isNarrow ? 8 : 10,
                         backgroundColor: 'rgba(255, 255, 255, 0.22)',
-                        borderTopWidth: 1.5,
-                        borderLeftWidth: 1,
-                        borderRightWidth: 1,
-                        borderBottomWidth: 2.5,
-                        borderTopColor: 'rgba(255, 255, 255, 0.6)',
-                        borderLeftColor: 'rgba(255, 255, 255, 0.35)',
-                        borderRightColor: 'rgba(0, 0, 0, 0.15)',
-                        borderBottomColor: 'rgba(0, 0, 0, 0.35)',
+                        borderWidth: 1,
+                        borderColor: 'rgba(255, 255, 255, 0.28)',
                       },
                     ]}>
                     <InfoCircleIcon
@@ -1714,14 +1618,8 @@ const InspectorHeader = React.memo(() => {
                         height: buttonSize,
                         borderRadius: 11,
                         backgroundColor: 'rgba(245, 158, 11, 0.35)',
-                        borderTopWidth: 1.5,
-                        borderLeftWidth: 1,
-                        borderRightWidth: 1,
-                        borderBottomWidth: 3,
-                        borderTopColor: 'rgba(255, 255, 255, 0.65)',
-                        borderLeftColor: 'rgba(255, 255, 255, 0.35)',
-                        borderRightColor: 'rgba(0, 0, 0, 0.15)',
-                        borderBottomColor: '#B45309',
+                        borderWidth: 1,
+                        borderColor: 'rgba(255, 255, 255, 0.28)',
                         shadowColor: AppColors.amber600,
                         shadowOffset: {width: 0, height: 2},
                         shadowOpacity: 0.25,
@@ -1756,14 +1654,8 @@ const InspectorHeader = React.memo(() => {
                         backgroundColor: peekMode
                           ? 'rgba(6, 182, 212, 0.45)'
                           : 'rgba(255, 255, 255, 0.22)',
-                        borderTopWidth: 1.5,
-                        borderLeftWidth: 1,
-                        borderRightWidth: 1,
-                        borderBottomWidth: 3,
-                        borderTopColor: 'rgba(255, 255, 255, 0.65)',
-                        borderLeftColor: 'rgba(255, 255, 255, 0.35)',
-                        borderRightColor: 'rgba(0, 0, 0, 0.15)',
-                        borderBottomColor: peekMode ? '#0E7490' : 'rgba(0, 0, 0, 0.35)',
+                        borderWidth: 1,
+                        borderColor: 'rgba(255, 255, 255, 0.28)',
                         shadowColor: peekMode ? '#06B6D4' : '#000',
                         shadowOffset: {width: 0, height: 2},
                         shadowOpacity: 0.25,
@@ -1791,14 +1683,8 @@ const InspectorHeader = React.memo(() => {
                         height: buttonSize,
                         borderRadius: 11,
                         backgroundColor: 'rgba(255, 255, 255, 0.22)',
-                        borderTopWidth: 1.5,
-                        borderLeftWidth: 1,
-                        borderRightWidth: 1,
-                        borderBottomWidth: 3,
-                        borderTopColor: 'rgba(255, 255, 255, 0.65)',
-                        borderLeftColor: 'rgba(255, 255, 255, 0.35)',
-                        borderRightColor: 'rgba(0, 0, 0, 0.15)',
-                        borderBottomColor: 'rgba(0, 0, 0, 0.35)',
+                        borderWidth: 1,
+                        borderColor: 'rgba(255, 255, 255, 0.28)',
                         shadowColor: '#000',
                         shadowOffset: {width: 0, height: 2},
                         shadowOpacity: 0.22,
@@ -1829,14 +1715,8 @@ const InspectorHeader = React.memo(() => {
                     height: buttonSize,
                     borderRadius: 11,
                     backgroundColor: 'rgba(56, 189, 248, 0.32)',
-                    borderTopWidth: 1.5,
-                    borderLeftWidth: 1,
-                    borderRightWidth: 1,
-                    borderBottomWidth: 3,
-                    borderTopColor: 'rgba(255, 255, 255, 0.65)',
-                    borderLeftColor: 'rgba(255, 255, 255, 0.35)',
-                    borderRightColor: 'rgba(0, 0, 0, 0.15)',
-                    borderBottomColor: '#0284C7',
+                    borderWidth: 1,
+                    borderColor: 'rgba(255, 255, 255, 0.24)',
                     shadowColor: '#38BDF8',
                     shadowOffset: {width: 0, height: 2},
                     shadowOpacity: 0.25,
@@ -1862,14 +1742,8 @@ const InspectorHeader = React.memo(() => {
                     height: buttonSize,
                     borderRadius: 11,
                     backgroundColor: 'rgba(244, 63, 94, 0.40)',
-                    borderTopWidth: 1.5,
-                    borderLeftWidth: 1,
-                    borderRightWidth: 1,
-                    borderBottomWidth: 3,
-                    borderTopColor: 'rgba(255, 255, 255, 0.65)',
-                    borderLeftColor: 'rgba(255, 255, 255, 0.35)',
-                    borderRightColor: 'rgba(0, 0, 0, 0.15)',
-                    borderBottomColor: '#BE123C',
+                    borderWidth: 1,
+                    borderColor: 'rgba(255, 255, 255, 0.24)',
                     shadowColor: '#F43F5E',
                     shadowOffset: {width: 0, height: 2},
                     shadowOpacity: 0.30,

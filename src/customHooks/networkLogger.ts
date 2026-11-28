@@ -1,6 +1,14 @@
 import axios from "axios";
 import {setupGlobalCrashHandler} from "./crashHandler";
+import {getActiveReduxAction, isReduxConnected} from "./reduxLogger";
 import {NetworkLog, RouteInfo} from "../types";
+
+const resolveReduxAction = (): string | undefined => {
+  const direct = getActiveReduxAction();
+  if (direct) return direct;
+  if (!isReduxConnected()) return undefined;
+  return getActiveReduxAction(new Error().stack || "");
+};
 
 let logs: NetworkLog[] = [];
 let listeners: ((logs: NetworkLog[]) => void)[] = [];
@@ -193,6 +201,48 @@ const addOrUpdateLog = (log: NetworkLog) => {
 
 let insideFetchDepth = 0;
 
+interface PendingAxiosRequest {
+  method: string;
+  url: string;
+  fallbackUrl: string;
+  ts: number;
+}
+
+const PENDING_AXIOS_TTL_MS = 5000;
+const pendingAxiosRequests: PendingAxiosRequest[] = [];
+
+function pruneExpiredAxiosRequests(now: number) {
+  while (
+    pendingAxiosRequests.length > 0 &&
+    now - pendingAxiosRequests[0].ts > PENDING_AXIOS_TTL_MS
+  ) {
+    pendingAxiosRequests.shift();
+  }
+}
+
+function consumePendingAxiosRequest(method: string, url: string): boolean {
+  const now = Date.now();
+  pruneExpiredAxiosRequests(now);
+  const idx = pendingAxiosRequests.findIndex(
+    (entry) =>
+      entry.method === method &&
+      (entry.url === url || entry.fallbackUrl === url),
+  );
+  if (idx >= 0) {
+    pendingAxiosRequests.splice(idx, 1);
+    return true;
+  }
+  return false;
+}
+
+function removePendingAxiosEntry(entry: PendingAxiosRequest | undefined) {
+  if (!entry) return;
+  const idx = pendingAxiosRequests.indexOf(entry);
+  if (idx >= 0) {
+    pendingAxiosRequests.splice(idx, 1);
+  }
+}
+
 // ─── Setup ────────────────────────────────────────────────────────────────────
 
 export const setupNetworkLogger = () => {
@@ -239,6 +289,11 @@ export const setupNetworkLogger = () => {
       const url = this.__logUrl || "";
       const method = this.__logMethod || "GET";
 
+      if (consumePendingAxiosRequest(method, url)) {
+        this.__inAppInspectorTracked = true;
+        return originalSend.apply(this, [body]);
+      }
+
       if (shouldIgnoreUrl(url)) {
         return originalSend.apply(this, [body]);
       }
@@ -265,6 +320,7 @@ export const setupNetworkLogger = () => {
         startTime: start,
         client,
         routeInfo: currentRoute || undefined,
+        reduxAction: resolveReduxAction(),
         request: method === "GET" ? undefined : parseRequestData(body),
         requestHeaders:
           Object.keys(requestHeaders || {}).length > 0 ? requestHeaders : undefined,
@@ -435,6 +491,7 @@ export const setupNetworkLogger = () => {
           startTime: start,
           client,
           routeInfo: currentRoute || undefined,
+          reduxAction: resolveReduxAction(),
           request: method === "GET" ? undefined : parseRequestData(options?.body),
           requestHeaders,
         });
@@ -533,6 +590,9 @@ export const setupNetworkLogger = () => {
 
 // ─── Axios interceptor helper ─────────────────────────────────────────────────
 export const addAxiosInterceptors = (axiosInstance: any) => {
+  if (!axiosInstance || axiosInstance.__inAppInspectorAttached) return;
+  axiosInstance.__inAppInspectorAttached = true;
+
   axiosInstance.interceptors.request.use(async (config: any) => {
     const method = (config.method || "GET").toUpperCase();
 
@@ -542,21 +602,41 @@ export const addAxiosInterceptors = (axiosInstance: any) => {
     let url = config.url ?? "";
     if (!url.startsWith("http")) url = `${config.baseURL ?? ""}${url}`;
 
+    let resolvedUrl = url;
+    try {
+      if (typeof axiosInstance.getUri === "function") {
+        const uri = axiosInstance.getUri(config);
+        if (uri) resolvedUrl = uri;
+      }
+    } catch {}
+
     // ✅ Leave config untagged so the response interceptor skips it too.
-    if (shouldIgnoreUrl(url)) return config;
+    if (shouldIgnoreUrl(resolvedUrl) || shouldIgnoreUrl(url)) return config;
 
     config.__logId = id;
     config.__logStart = start;
+    config.__logUrl = resolvedUrl;
+
+    const pendingEntry: PendingAxiosRequest = {
+      method,
+      url: resolvedUrl,
+      fallbackUrl: url,
+      ts: start,
+    };
+    config.__pendingAxiosEntry = pendingEntry;
+    pruneExpiredAxiosRequests(start);
+    pendingAxiosRequests.push(pendingEntry);
 
     const currentRoute = currentRouteProvider ? currentRouteProvider() : null;
 
     addOrUpdateLog({
       id,
-      url,
+      url: resolvedUrl,
       method,
       startTime: start,
       client: "axios",
       routeInfo: currentRoute || undefined,
+      reduxAction: resolveReduxAction(),
       request: method === "GET" ? undefined : parseRequestData(config.data),
       requestHeaders: normaliseHeaders(config.headers),
     });
@@ -567,13 +647,14 @@ export const addAxiosInterceptors = (axiosInstance: any) => {
   axiosInstance.interceptors.response.use(
     (response: any) => {
       const config = response.config || {};
+      removePendingAxiosEntry(config.__pendingAxiosEntry);
       const id = config.__logId;
       const start = config.__logStart;
       const method = (config.method || "GET").toUpperCase();
 
       if (id == null) return response;
 
-      let url = config.url ?? "";
+      let url = config.__logUrl ?? config.url ?? "";
       if (!url.startsWith("http")) url = `${config.baseURL ?? ""}${url}`;
 
       addOrUpdateLog({
@@ -592,12 +673,13 @@ export const addAxiosInterceptors = (axiosInstance: any) => {
     },
     (error: any) => {
       const config = error.config || {};
+      removePendingAxiosEntry(config.__pendingAxiosEntry);
       const id = config.__logId;
       const start = config.__logStart;
       const method = (config.method || "GET").toUpperCase();
 
       if (id != null) {
-        let url = config.url ?? "";
+        let url = config.__logUrl ?? config.url ?? "";
         if (!url.startsWith("http")) url = `${config.baseURL ?? ""}${url}`;
 
         addOrUpdateLog({

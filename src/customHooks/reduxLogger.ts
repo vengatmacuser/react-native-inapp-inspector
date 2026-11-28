@@ -61,6 +61,34 @@ export const pruneReduxHistory = (targetCount?: number): number => {
 const connectedStores = new WeakSet<object>();
 let middlewareAttached = false;
 
+// Tracks the currently executing Redux action/thunk so network requests
+// initiated synchronously inside middleware/thunks can be attributed to it.
+const activeReduxActionStack: string[] = [];
+let lastReduxDispatch: {type: string; time: number} | null = null;
+
+export const getActiveReduxAction = (stack?: string): string | undefined => {
+  if (activeReduxActionStack.length > 0) {
+    return activeReduxActionStack[activeReduxActionStack.length - 1];
+  }
+  if (
+    stack &&
+    lastReduxDispatch &&
+    Date.now() - lastReduxDispatch.time <= 50
+  ) {
+    const s = stack.toLowerCase();
+    if (
+      s.includes('redux-saga') ||
+      s.includes('sagamiddleware') ||
+      s.includes('rtk-query') ||
+      s.includes('createasyncthunk') ||
+      s.includes('redux-thunk')
+    ) {
+      return lastReduxDispatch.type;
+    }
+  }
+  return undefined;
+};
+
 export const isReduxConnected = () =>
   middlewareAttached || currentReduxState != null || actionHistory.length > 0;
 
@@ -312,13 +340,27 @@ export const inspectorReduxMiddleware =
   (storeApi: any) => (next: (action: any) => any) => (action: any) => {
     middlewareAttached = true;
     const capturedStack = new Error().stack || '';
+    const actionLabel = actionTypeOf(action);
+    lastReduxDispatch = {type: actionLabel, time: Date.now()};
+
     // Thunks are functions — let them run; their inner plain-action dispatches
     // pass back through this same middleware, so nothing is lost.
     if (typeof action === 'function') {
-      return next(action);
+      activeReduxActionStack.push(actionLabel);
+      try {
+        return next(action);
+      } finally {
+        activeReduxActionStack.pop();
+      }
     }
     const prevState = storeApi.getState();
-    const result = next(action);
+    activeReduxActionStack.push(actionLabel);
+    let result: any;
+    try {
+      result = next(action);
+    } finally {
+      activeReduxActionStack.pop();
+    }
     const nextState = storeApi.getState();
     if (currentReduxState == null) currentReduxState = nextState;
     recordAction(action, prevState, nextState, capturedStack);
@@ -351,22 +393,28 @@ export const connectReduxStore = (store: any) => {
   let inWrappedDispatch = false;
   store.dispatch = (action: any) => {
     const capturedStack = new Error().stack || '';
+    const actionLabel = actionTypeOf(action);
+    lastReduxDispatch = {type: actionLabel, time: Date.now()};
     if (middlewareAttached || typeof action === 'function') {
       // Middleware handles recording, or it's a thunk whose inner dispatches
       // will be picked up individually.
       inWrappedDispatch = true;
+      activeReduxActionStack.push(actionLabel);
       try {
         return originalDispatch(action);
       } finally {
+        activeReduxActionStack.pop();
         inWrappedDispatch = false;
       }
     }
     const prevState = store.getState();
     inWrappedDispatch = true;
+    activeReduxActionStack.push(actionLabel);
     let result;
     try {
       result = originalDispatch(action);
     } finally {
+      activeReduxActionStack.pop();
       inWrappedDispatch = false;
     }
     recordAction(action, prevState, store.getState(), capturedStack);

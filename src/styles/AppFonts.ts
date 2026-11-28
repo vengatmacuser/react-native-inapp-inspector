@@ -29,11 +29,11 @@ const defaultMedium = Platform.select({
 });
 
 export const AppFonts = {
-  interRegular: 'Inter-Regular',
-  interMedium: 'Inter-Medium',
-  interSemiBold: 'Inter-SemiBold',
-  interBold: 'Inter-Bold',
-  Sfprotext: 'Inter-Regular',
+  interRegular: defaultRegular,
+  interMedium: defaultMedium,
+  interSemiBold: defaultMedium,
+  interBold: defaultMedium,
+  Sfprotext: defaultRegular,
   monoFont: defaultMono,
   systemFont: defaultRegular,
 };

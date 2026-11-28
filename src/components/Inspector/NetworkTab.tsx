@@ -741,22 +741,8 @@ const NetworkTab = React.memo(() => {
                           backgroundColor: isActive
                             ? chipColor
                             : AppColors.primaryLight,
-                          borderTopWidth: 1.5,
-                          borderLeftWidth: 1,
-                          borderRightWidth: 1,
-                          borderBottomWidth: isActive ? 3 : 2.5,
-                          borderTopColor: isActive
-                            ? 'rgba(255, 255, 255, 0.45)'
-                            : AppColors.white,
-                          borderLeftColor: isActive
-                            ? 'rgba(255, 255, 255, 0.2)'
-                            : `${chipColor}50`,
-                          borderRightColor: isActive
-                            ? 'rgba(0, 0, 0, 0.15)'
-                            : `${chipColor}50`,
-                          borderBottomColor: isActive
-                            ? 'rgba(0, 0, 0, 0.35)'
-                            : `${chipColor}90`,
+                          borderWidth: 1,
+                          borderColor: 'rgba(0, 0, 0, 0.08)',
                           gap: 5,
                           shadowColor: chipColor,
                           shadowOffset: {width: 0, height: 2},
@@ -819,22 +805,8 @@ const NetworkTab = React.memo(() => {
                       isFilterActive
                         ? AppColors.purple
                         : AppColors.primaryLight,
-                    borderTopWidth: 1.5,
-                    borderLeftWidth: 1,
-                    borderRightWidth: 1,
-                    borderBottomWidth: isFilterActive ? 3 : 2.5,
-                    borderTopColor: isFilterActive
-                      ? 'rgba(255, 255, 255, 0.45)'
-                      : AppColors.white,
-                    borderLeftColor: isFilterActive
-                      ? 'rgba(255, 255, 255, 0.2)'
-                      : '#CBD5E1',
-                    borderRightColor: isFilterActive
-                      ? 'rgba(0, 0, 0, 0.15)'
-                      : '#CBD5E1',
-                    borderBottomColor: isFilterActive
-                      ? 'rgba(0, 0, 0, 0.35)'
-                      : '#94A3B8',
+                    borderWidth: 1,
+                    borderColor: 'rgba(0, 0, 0, 0.08)',
                     gap: 5,
                     shadowColor: isFilterActive ? AppColors.purple : AppColors.black,
                     shadowOffset: {width: 0, height: 2},
