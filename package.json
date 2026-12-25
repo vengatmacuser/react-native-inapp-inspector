@@ -147,7 +147,7 @@
     "e2e:report": "cd example && npm run e2e:report"
   },
   "bin": {
-    "react-native-inapp-inspector": "./bin/cli.js"
+    "react-native-inapp-inspector": "bin/cli.js"
   },
   "keywords": [
     "react-native",
