@@ -36,7 +36,6 @@ export const DURATION_FAST_MS = 200;
 export const DURATION_SLOW_MS = 800;
 
 export const DEFAULT_HIDDEN_URL_PATTERNS: string[] = [
-  'https://google-analytics.com/g/collect',
   'https://api.npmjs.org',
   'https://api.github.com',
   'https://registry.npmjs.org',

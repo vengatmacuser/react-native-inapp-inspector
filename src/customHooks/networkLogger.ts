@@ -45,8 +45,6 @@ const IGNORED_URL_PATTERNS: RegExp[] = [
   /\/index\.bundle(?:\?|$)/i,
   /\/open-debugger(?:\?|$)/i,
   /:(?:8081|8082|8083|19000|19001)\/(?:index\.bundle|symbolicate|hot|message|status)/i,
-  /google-analytics\.com\/mp\/collect/i,
-  /analytics\.google\.com/i,
 ];
 
 function shouldIgnoreUrl(url: string | undefined | null): boolean {
